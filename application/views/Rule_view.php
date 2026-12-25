@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title><?= APP_NAME ?> | Rule Engine</title>
+  
+  <?php include "includes/include_js_css.php"; ?>
+  <style>
+    /* Ensure table uses full width */
+    .dataTables_wrapper .table { width: 100% !important; }
+    /* Fix filter input */
+    .dataTables_filter input { margin-left: 10px !important; }
+    /* Fix length menu */
+    .dataTables_length select { margin: 0 10px; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    .dataTables_wrapper { overflow-x: auto; }
+    table.classroom-table { border-collapse: separate !important; border-spacing: 0 8px !important; width: 100% !important; }
+    table.classroom-table thead th { background: transparent !important; border: none !important; border-bottom: none !important; padding: 8px 12px !important; font-size: 12px !important; font-weight: 700 !important; color: #737373 !important; white-space: nowrap !important; }
+    table.classroom-table thead th.sorting::after, table.classroom-table thead th.sorting_asc::after, table.classroom-table thead th.sorting_desc::after { opacity: 0.35 !important; }
+    table.classroom-table tbody tr { background: white !important; }
+    table.classroom-table tbody tr.odd { background: white !important; }
+    table.classroom-table tbody tr.even { background: white !important; }
+    table.classroom-table tbody tr:hover { background: #f0f9ff !important; }
+    table.classroom-table tbody td { border: none !important; padding: 12px 12px !important; font-size: 12px !important; font-weight: 700 !important; color: #737373 !important; vertical-align: middle !important; white-space: nowrap !important; }
+    table.classroom-table tbody tr td:first-child { border-top-left-radius: 16px !important; border-bottom-left-radius: 16px !important; }
+    table.classroom-table tbody tr td:last-child { border-top-right-radius: 16px !important; border-bottom-right-radius: 16px !important; }
+    table.classroom-table.no-footer { border-bottom: none !important; }
+    .dataTables_wrapper .dataTables_filter { float: none; text-align: right; margin-bottom: 12px; }
+    .dataTables_wrapper .dataTables_filter label { font-size: 0; }
+    .dataTables_wrapper .dataTables_filter input { background: #f4f4f5; border: 1px solid #e4e4e7; border-radius: 12px; padding: 8px 16px; font-size: 12px; outline: none; width: 220px; margin-left: 0; }
+    .dataTables_wrapper .dataTables_filter input:focus { border-color: #0ea5e9; }
+    .dataTables_wrapper .dataTables_info { font-size: 12px; color: #737373; padding-top: 12px; }
+    .dataTables_wrapper .dataTables_paginate { padding-top: 8px; }
+    .dataTables_wrapper .dataTables_paginate .paginate_button { border: none !important; background: transparent !important; color: #737373 !important; border-radius: 8px !important; padding: 4px 10px !important; margin: 0 2px !important; font-size: 12px !important; }
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current { background: #0ea5e9 !important; color: white !important; border: none !important; }
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover { background: #0284c7 !important; color: white !important; }
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover { background: #f4f4f5 !important; color: #0ea5e9 !important; border: none !important; }
+    .dataTables_wrapper .dataTables_paginate .paginate_button.disabled { color: #d4d4d8 !important; }
+    .dataTables_wrapper .dataTables_length { font-size: 12px; color: #737373; }
+    .dataTables_wrapper .dataTables_length select { border: 1px solid #e4e4e7; border-radius: 8px; padding: 4px 8px; font-size: 12px; outline: none; }
+
+    .mobile-only {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-only {
+        display: inline-block !important;
+      }
+
+      table.classroom-table {
+        min-width: 0 !important;
+        width: 100% !important;
+        border-spacing: 0 !important;
+        display: block !important;
+      }
+
+      table.classroom-table thead {
+        display: none !important;
+      }
+
+      table.classroom-table tbody {
+        display: block !important;
+        width: 100% !important;
+      }
+
+      table.classroom-table tbody tr {
+        display: block !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05) !important;
+        margin-bottom: 12px !important;
+        overflow: visible !important;
+        box-sizing: border-box !important;
+        transition: all 0.22s ease !important;
+      }
+
+      table.classroom-table tbody tr.is-expanded {
+        border-color: #38bdf8 !important;
+        box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12) !important;
+      }
+
+      table.classroom-table tbody tr td {
+        display: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      table.classroom-table tbody tr td.col-name {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        white-space: normal !important;
+        padding: 14px 16px !important;
+        background: #ffffff !important;
+        border: 0 !important;
+        border-radius: 16px !important;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      table.classroom-table tbody tr.is-expanded td.col-name {
+        border-radius: 16px 16px 0 0 !important;
+      }
+
+      table.classroom-table tbody tr td.col-name:active {
+        background: #f8fafc !important;
+      }
+
+      .mobile-row-head {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px;
+        width: 100% !important;
+      }
+
+      .mobile-num-badge {
+        background: #e0f2fe;
+        color: #0284c7;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 4px 8px;
+        border-radius: 8px;
+        flex-shrink: 0;
+      }
+
+      .mobile-row-head .class-name {
+        font-size: 14px;
+        font-weight: 800;
+        color: #0f172a;
+        line-height: 1.4;
+        flex: 1 1 auto;
+        min-width: 0;
+        word-break: break-word;
+        white-space: normal !important;
+      }
+
+      .mobile-toggle-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: #f0f9ff;
+        color: #0284c7;
+        border: 1px solid #bae6fd;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        pointer-events: none;
+        transition: transform 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+      }
+
+      table.classroom-table tbody tr.is-expanded .mobile-toggle-btn {
+        transform: rotate(180deg);
+        background: #0284c7;
+        color: #ffffff;
+        border-color: #0284c7;
+      }
+
+      table.classroom-table tbody tr td.dataTables_empty {
+        display: block !important;
+        text-align: center !important;
+        padding: 24px 14px !important;
+        background: #ffffff !important;
+        border-radius: 16px !important;
+        border: 1px dashed #cbd5e1 !important;
+        color: #94a3b8 !important;
+      }
+
+      table.classroom-table tbody tr.is-expanded td.col-file,
+      table.classroom-table tbody tr.is-expanded td.col-desc,
+      table.classroom-table tbody tr.is-expanded td.col-aktif,
+      table.classroom-table tbody tr.is-expanded td.col-date,
+      table.classroom-table tbody tr.is-expanded td.col-author,
+      table.classroom-table tbody tr.is-expanded td.col-action {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 16px !important;
+        background: #f8fafc !important;
+        border: 0 !important;
+        border-top: 1px dashed #e2e8f0 !important;
+        white-space: normal !important;
+        font-size: 13px !important;
+      }
+
+      table.classroom-table tbody tr.is-expanded td.col-action {
+        background: #ffffff !important;
+        border-top: 1px solid #e2e8f0 !important;
+        border-radius: 0 0 16px 16px !important;
+      }
+
+      .mobile-label {
+        font-size: 11px;
+        font-weight: 800;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        display: inline-flex !important;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white antialiased" x-data="{ sidebarOpen: window.innerWidth >= 1024 }">
+  <?php $this->load->view('includes/new_header'); ?>
+  <?php $sidebar_active = 'rule'; ?>
+  <?php include "includes/new_sidebar.php"; ?>
+
+  <!-- MAIN CONTENT -->
+  <main class="pt-[110px] pb-20 min-h-screen" :class="sidebarOpen ? 'lg:ml-[250px]' : ''">
+    <div class="p-4 sm:p-6 lg:p-8">
+      <!-- Banner -->
+      <div class="relative rounded-[20px] overflow-hidden mb-6 bg-[#00AEF0] lg:bg-gradient-to-r lg:from-[#00AEF0] lg:to-white shadow-[0px_4px_5.5px_rgba(0,0,0,0.13)]" style="box-shadow: 0px 4px 5.5px rgba(0, 0, 0, 0.13);border-radius: 20px;">
+        <div class="absolute inset-0 hidden lg:block">
+          <img src="<?= base_url(); ?>dist/img/bg-banner-all.png" alt="" class="w-full h-full object-cover object-center" onerror="this.style.display='none'">
+        </div>
+        <div class="relative z-10 p-6 sm:p-8">
+          <h2 class="text-white text-xl font-bold">Rule Engine</h2>
+        </div>
+      </div>
+
+      <!-- Main Card -->
+      <div class="bg-zinc-100 rounded-[20px] p-4 sm:p-6">
+        
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <div class="flex-1"></div>
+          
+          <a href="<?= base_url('Rule/add_type_view') ?>" class="flex items-center gap-2 h-12 px-6 bg-gradient-to-r from-cyan-300 to-sky-500 rounded-2xl shadow-[0px_4px_4px_rgba(0,0,0,0.25)] text-white text-xs font-bold hover:opacity-90 transition-opacity" style="background: linear-gradient(90deg, #53D0FF 0%, #01A7E6 100%);">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22.1667 3.5H5.83333C4.55 3.5 3.5 4.55 3.5 5.83333V22.1667C3.5 23.45 4.55 24.5 5.83333 24.5H22.1667C23.45 24.5 24.5 23.45 24.5 22.1667V5.83333C24.5 4.55 23.45 3.5 22.1667 3.5ZM9.33333 19.8333C8.69167 19.8333 8.16667 19.3083 8.16667 18.6667V12.8333C8.16667 12.1917 8.69167 11.6667 9.33333 11.6667C9.975 11.6667 10.5 12.1917 10.5 12.8333V18.6667C10.5 19.3083 9.975 19.8333 9.33333 19.8333ZM14 19.8333C13.3583 19.8333 12.8333 19.3083 12.8333 18.6667V9.33333C12.8333 8.69167 13.3583 8.16667 14 8.16667C14.6417 8.16667 15.1667 8.69167 15.1667 9.33333V18.6667C15.1667 19.3083 14.6417 19.8333 14 19.8333ZM18.6667 19.8333C18.025 19.8333 17.5 19.3083 17.5 18.6667V16.3333C17.5 15.6917 18.025 15.1667 18.6667 15.1667C19.3083 15.1667 19.8333 15.6917 19.8333 16.3333V18.6667C19.8333 19.3083 19.3083 19.8333 18.6667 19.8333Z" fill="white" />
+            </svg>
+            Add New Rule
+          </a>
+        </div>
+
+        <!-- DataTable -->
+        <div class="bg-white rounded-2xl p-4 min-w-0 max-w-full">
+          <table id="ProductTable" class="table table-bordered table-hover classroom-table">
+            <thead>
+              <tr>
+                <th width="30px">No.</th>
+                <th>Nama Rules</th>
+                <th>File Rule</th>
+                <th>Deskripsi</th>
+                <th width="80px" class="text-center">Aktif ?</th>
+                <th width="110px">Tgl Buat</th>
+                <th width="130px">Dibuat Oleh</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php
+              $i = 0;
+              foreach ($view_type as $key =>$value) {
+                $i++;
+              ?>
+              <tr class="rule-row">
+                <td width="32px" class="text-center mobile-hidden-no" style="display:none;"><?= $i ?></td>
+                <td class="col-name">
+                  <div class="mobile-row-head">
+                    <span class="mobile-only mobile-num-badge">#<?= $i ?></span>
+                    <div class="class-name">
+                      <span class="font-bold text-slate-800"><?= $value->ruleNm; ?></span>
+                      <?php if ($value->active == 1): ?>
+                        <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-700 mobile-only">Aktif</span>
+                      <?php else: ?>
+                        <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 mobile-only">Nonaktif</span>
+                      <?php endif; ?>
+                    </div>
+                    <button type="button" class="mobile-only mobile-toggle-btn" aria-label="Toggle Details">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+                <td class="col-file"><span class="mobile-only mobile-label"><span class="fa fa-file"></span> File Rule</span><a href="<?= base_url() ?>uploads/rule/<?= $value->rulePath ?>" target="_blank" class="text-sky-500 hover:text-sky-600 font-medium"><i class="fa fa-download mr-1"></i> Download File</a></td>
+                <td class="col-desc"><span class="mobile-only mobile-label"><span class="fa fa-info-circle"></span> Deskripsi</span><?= $value->description; ?></td>
+                <td class="text-center col-aktif">
+                  <span class="mobile-only mobile-label"><span class="fa fa-check-circle"></span> Status Aktif</span>
+                  <?php if ($value->active == 1): ?>
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-500">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    </span>
+                  <?php else: ?>
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-100 text-red-500">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </span>
+                  <?php endif; ?>
+                </td>
+                <td class="col-date"><span class="mobile-only mobile-label"><span class="fa fa-calendar"></span> Tgl Buat</span><?= date('d M Y H:i', strtotime($value->last_update)); ?></td>
+                <td class="col-author"><span class="mobile-only mobile-label"><span class="fa fa-user"></span> Dibuat Oleh</span><?= $value->employee_name; ?></td>
+                <td class="col-action">
+                  <span class="mobile-only mobile-label"><span class="fa fa-cog"></span> Action</span>
+                  <div class="flex items-center justify-end sm:justify-start gap-2">
+                    <a href="<?= base_url() ?>Rule/update?ruleID=<?= $value->ruleID; ?>" 
+                       class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-sky-100 text-sky-500 hover:bg-sky-500 hover:text-white transition-colors" title="Update">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                    </a>
+                    <button type="button" onclick="confirmation('<?= $value->ruleID; ?>')"
+                       class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-red-100 text-red-500 hover:bg-red-500 hover:text-white transition-colors" title="Delete">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <?php } ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <?php include "includes/footer3.php" ?>
+
+  <script>
+    $(document).ready(function() {
+      var $productTable = $('#ProductTable');
+
+      if (!$productTable.length || $.fn.DataTable.isDataTable('#ProductTable')) {
+        return;
+      }
+
+      $productTable.DataTable({
+        destroy: true,
+        responsive: false,
+        language: {
+          search: '',
+          searchPlaceholder: 'Search...',
+          lengthMenu: 'Show _MENU_ entries',
+          info: 'Showing _START_ to _END_ of _TOTAL_ entries',
+          paginate: {
+            first: 'First',
+            last: 'Last',
+            next: 'Next',
+            previous: 'Previous'
+          }
+        },
+        dom: "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6'f>>" +
+             "<'row'<'col-sm-12'tr>>" +
+             "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+        drawCallback: function() {
+          var api = this.api();
+          api.column(0, { search: 'applied', order: 'applied' }).nodes().each(function(cell, i) {
+            cell.innerHTML = i + 1;
+            $(cell).closest('tr').find('.mobile-num-badge').text('#' + (i + 1));
+          });
+        }
+      });
+
+      // Mobile accordion toggle
+      $(document).off('click', '#ProductTable tbody tr td.col-name').on('click', '#ProductTable tbody tr td.col-name', function(e) {
+        if (window.innerWidth > 768) return;
+        if ($(e.target).closest('a, button, input, select, textarea').length && !$(e.target).hasClass('mobile-toggle-btn')) return;
+        var $row = $(this).closest('tr');
+        $row.toggleClass('is-expanded');
+      });
+    });
+  </script>
+  <script type="text/javascript" src="<?= base_url(); ?>dist/js/rule.js"></script>
+</body>
+</html>

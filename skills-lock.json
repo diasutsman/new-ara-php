@@ -1,0 +1,65 @@
+{
+    "version": 1,
+    "skills": {
+        "codeigniter": {
+            "source": "yasserstudio/codeigniter-skills",
+            "sourceType": "github",
+            "skillPath": "skills/codeigniter/SKILL.md",
+            "computedHash": "c0d324a61d90680b338fc9bd3eceb7ae29916f46d3d7504fd43152fb8d3ed3e0"
+        },
+        "e2e-playwright-testing": {
+            "source": "AsyrafHussin/agent-skills",
+            "sourceType": "github",
+            "skillPath": "skills/e2e-playwright-testing/SKILL.md",
+            "computedHash": "dacfd2e824fa1a0cd3571053e13fb037cc4827b83760d769b3a0bdad98004e75"
+        },
+        "mysql": {
+            "source": "planetscale/database-skills",
+            "sourceType": "github",
+            "skillPath": "skills/mysql/SKILL.md",
+            "computedHash": "e4ea38add289809904805cc9e078a9b84a8fd8184da277466717aee8c51dc110"
+        },
+        "php-best-practices": {
+            "source": "AsyrafHussin/agent-skills",
+            "sourceType": "github",
+            "skillPath": "skills/php-best-practices/SKILL.md",
+            "computedHash": "ed70a7d31a2e20380154352c1c13dca213475f1cb4ec7a942ef5ed457bd82464"
+        },
+        "php-development": {
+            "source": "PracticalSwan/agent-skills",
+            "sourceType": "github",
+            "skillPath": "php-development/SKILL.md",
+            "computedHash": "86a8b52d47ef391caed56a114a061b098d494b51618217c08967dc5d509fc7cd"
+        },
+        "php-modernization": {
+            "source": "netresearch/php-modernization-skill",
+            "sourceType": "github",
+            "skillPath": "skills/php-modernization/SKILL.md",
+            "computedHash": "dc3a0583d558c14b8d21fd561c4a7225b4381771607db68dbe5f681ddbc92426"
+        },
+        "php-pro": {
+            "source": "Dokhacgiakhoa/Agent-skills-setup-for-AntiGravity",
+            "sourceType": "github",
+            "skillPath": ".agent/skills/php-pro/SKILL.md",
+            "computedHash": "26529d5477275e347a5ba9b43e597e23e062ee06ebd40007123662d2f6481efe"
+        },
+        "security-best-practices": {
+            "source": "PracticalSwan/agent-skills",
+            "sourceType": "github",
+            "skillPath": "security-best-practices/SKILL.md",
+            "computedHash": "62f097ad683f0f2f07201edd273cda18b74221ba3b2954a0f42c741b210b988c"
+        },
+        "sql-development": {
+            "source": "PracticalSwan/agent-skills",
+            "sourceType": "github",
+            "skillPath": "sql-development/SKILL.md",
+            "computedHash": "ae99ca137a990d1c69116194861d572934dca4bf38975e7c80871aad6834d3a2"
+        },
+        "tailwind-best-practices": {
+            "source": "AsyrafHussin/agent-skills",
+            "sourceType": "github",
+            "skillPath": "skills/tailwind-best-practices/SKILL.md",
+            "computedHash": "34d742e6f19f15ea01a4b11a23cbb9b3a600b062a10ea4d911cb149cc892a443"
+        }
+    }
+}
